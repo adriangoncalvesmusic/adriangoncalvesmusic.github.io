@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Site oficial de Adrian Gonçalves, artista e compositor independente. Conheça suas composições e lançamentos musicais.">
+    <meta name="theme-color" content="#101010">
+    <title>Adrian Gonçalves | Site Oficial</title>
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --black: #101010;
+            --white: #f5f5f5;
+            --gray: #b5b5b5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #090909;
+            border-bottom: 1px solid #665322;
+            padding: 20px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            color: var(--gold);
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .hero {
+            min-height: 540px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 70px 20px;
+            background: radial-gradient(
+                ellipse at center,
+                #392b12 0%,
+                #17140e 45%,
+                #090909 100%
+            );
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(42px, 8vw, 88px);
+            color: var(--gold);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            letter-spacing: 5px;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .hero p {
+            color: #dddddd;
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        .artist-photo {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 26px;
+            background: var(--gold);
+            color: #101010;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 5px;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            background: #f1cf65;
+        }
+
+        .outline {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .outline:hover {
+            background: #292313;
+        }
+
+        section {
+            padding: 75px 6%;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            color: var(--gold);
+            font-size: 34px;
+            margin-bottom: 25px;
+        }
+
+        .about {
+            background: #171717;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 15px auto;
+            color: #d2d2d2;
+            font-size: 17px;
+        }
+
+        .section-label {
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(260px, 1fr)
+            );
+            gap: 28px;
+        }
+
+        .music-card {
+            background: #191919;
+            border: 1px solid #393327;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .cover {
+            aspect-ratio: 1 / 1;
+            background: radial-gradient(
+                circle, #51401b, #111111
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .cover span {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            color: var(--gold);
+            padding: 25px;
+        }
+
+        .cover img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .music-info {
+            padding: 25px;
+        }
+
+        .music-info h3 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .music-info p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .status {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .portfolio {
+            background: #171717;
+            text-align: center;
+        }
+
+        .portfolio p {
+            max-width: 750px;
+            margin: 15px auto;
+            color: #cccccc;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            margin: 12px 0;
+            color: #cccccc;
+        }
+
+        .contact a.email {
+            color: var(--gold);
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            padding: 35px 20px;
+            text-align: center;
+            background: #080808;
+            border-top: 1px solid #393327;
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: var(--gold);
+        }
+
+        @media (max-width: 650px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 480px;
+            }
+
+            section {
+                padding: 50px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">ADRIAN GONÇALVES MUSIC</div>
+
+        <nav aria-label="Menu principal">
+            <a href="#inicio">Início</a>
+            <a href="#biografia">Biografia</a>
+            <a href="#musicas">Músicas</a>
+            <a href="#composicoes">Composições</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="inicio">
+            <div>
+                <img
+                    src="foto-artista.jpg"
+                    class="artist-photo"
+                    alt="Adrian Gonçalves"
+                    onerror="this.hidden=true"
+                >
+
+                <div class="eyebrow">SITE OFICIAL</div>
+
+                <h1>Adrian Gonçalves</h1>
+
+                <p>Artista • Compositor • Música Autoral</p>
+
+                <a class="button" href="#musicas">
+                    Conheça minhas músicas
+                </a>
+
+                <a class="button outline" href="#contato">
+                    Contato profissional
+                </a>
+            </div>
+        </section>
+
+        <section class="about" id="biografia">
+            <div class="container">
+
+                <div class="section-label">
+                    Conheça o artista
+                </div>
+
+                <h2>Sobre Adrian Gonçalves</h2>
+
+                <p>
+                    Adrian Gonçalves é o nome artístico de
+                    Adriano Souza Gonçalves, artista e
+                    compositor independente brasileiro.
+                </p>
+
+                <p>
+                    Seu trabalho musical é dedicado à criação
+                    de composições autorais que traduzem
+                    sentimentos, histórias, experiências e
+                    emoções em música.
+                </p>
+
+                <p>
+                    Por meio de seu projeto musical
+                    independente, busca compartilhar suas
+                    obras com o público e estabelecer
+                    conexões com intérpretes, produtores
+                    e profissionais da indústria musical.
+                </p>
+
+            </div>
+        </section>
+
+        <section id="musicas">
+            <div class="container">
+
+                <div class="section-label">
+                    Discografia
+                </div>
+
+                <h2>Lançamentos musicais</h2>
+
+                <div class="music-grid">
+
+                    <article class="music-card">
+
+                        <div class="cover">
+                            <span>Troco em Ouro</span>
+
+                            <img
+                                src="troco-em-ouro.jpg"
+                                alt="Capa de Troco em Ouro"
+                                onerror="this.hidden=true"
+                            >
+                        </div>
+
+                        <div class="music-info">
+
+                            <div class="status" id="troco-status">
+                                LANÇAMENTO PROGRAMADO
+                            </div>
+
+                            <h3>Troco em Ouro</h3>
+
+                            <p>
+                                Uma composição sobre
+                                desilusões amorosas,
+                                despedidas e recomeços.
+                            </p>
+
+                            <p>
+                                Lançamento: 1º de janeiro de 2027.
+                            </p>
+
+                            <a
+                                class="button"
+                                href="https://open.spotify.com/artist/4qbUdmkHDXp2VPL1VOATG3"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Perfil no Spotify
+                            </a>
+
+                        </div>
+                    </article>
+
+                    <article class="music-card">
+
+                        <div class="cover">
+                            <span>Saudade da Madrugada</span>
+
+                            <img
+                                src="saudade-da-madrugada.jpg"
+                                alt="Capa de Saudade da Madrugada"
+                                onerror="this.hidden=true"
+                            >
+                        </div>
+
+                        <div class="music-info">
+
+                            <div class="status">
+                                EM PREPARAÇÃO
+                            </div>
+
+                            <h3>Saudade da Madrugada</h3>
+
+                            <p>
+                                Uma composição que retrata
+                                a intensidade da saudade,
+                                do amor e das noites de solidão.
+                            </p>
+
+                            <p>
+                                Em breve nas plataformas digitais.
+                            </p>
+
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="portfolio" id="composicoes">
+            <div class="container">
+
+                <div class="section-label">
+                    Música autoral
+                </div>
+
+                <h2>Composições e parcerias</h2>
+
+                <p>
+                    Espaço dedicado à divulgação de obras
+                    autorais e ao desenvolvimento de
+                    novas parcerias musicais.
+                </p>
+
+                <p>
+                    Cantores, intérpretes, produtores e
+                    profissionais interessados em conhecer
+                    as composições podem entrar em contato
+                    para conversar sobre projetos e
+                    possibilidades de gravação.
+                </p>
+
+                <a class="button" href="#contato">
+                    Entre em contato
+                </a>
+
+            </div>
+        </section>
+
+        <section class="contact" id="contato">
+            <div class="container">
+
+                <div class="section-label">
+                    Contato profissional
+                </div>
+
+                <h2>Vamos conversar?</h2>
+
+                <p>
+                    Parcerias, composições, gravações
+                    e projetos musicais.
+                </p>
+
+                <p>
+                    <strong>Adrian Gonçalves Music</strong>
+                </p>
+
+                <p>
+                    Responsável: Adriano Souza Gonçalves
+                </p>
+
+                <p>
+                    E-mail:
+                    <a
+                        class="email"
+                        href="mailto:adrianosg6@gmail.com"
+                    >
+                        adrianosg6@gmail.com
+                    </a>
+                </p>
+
+                <a
+                    class="button"
+                    href="mailto:adrianosg6@gmail.com"
+                >
+                    Enviar e-mail
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            <strong>ADRIAN GONÇALVES MUSIC</strong>
+        </p>
+
+        <p>
+            © <span id="year">2026</span>
+            Adriano Souza Gonçalves.
+            Todos os direitos reservados.
+        </p>
+
+        <p>Site oficial do artista e compositor.</p>
+
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
