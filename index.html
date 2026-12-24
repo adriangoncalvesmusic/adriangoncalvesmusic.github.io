@@ -329,6 +329,26 @@
             color: var(--gold);
         }
 
+        .app-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 28px;
+            padding: 28px;
+            background: #191919;
+            border: 1px solid #393327;
+            border-radius: 12px;
+        }
+        .app-icon {
+            width: 144px;
+            height: 144px;
+            object-fit: contain;
+            border-radius: 24px;
+        }
+        .app-info { flex: 1 1 240px; }
+        .app-info h3 { font-size: 25px; margin-bottom: 10px; }
+        .app-info p { color: var(--gray); margin-bottom: 15px; }
+
         @media (max-width: 650px) {
             header {
                 justify-content: center;
@@ -369,6 +389,7 @@
             <a href="#biografia">Biografia</a>
             <a href="#musicas">Músicas</a>
             <a href="#composicoes">Composições</a>
+            <a href="#ferramentas">Ferramentas</a>
             <a href="#contato">Contato</a>
         </nav>
     </header>
@@ -570,6 +591,24 @@
                         </div>
                     </article>
 
+                    <!-- A DÚVIDA DO AMOR -->
+                    <article class="music-card">
+                        <div class="cover">
+                            <span>A Dúvida do Amor</span>
+                            <img src="a-duvida-do-amor.jpg" alt="Capa de A Dúvida do Amor" onerror="this.hidden=true">
+                        </div>
+                        <div class="music-info">
+                            <div class="status" id="duvida-status">LANÇAMENTO PROGRAMADO</div>
+                            <h3>A Dúvida do Amor</h3>
+                            <p>Uma composição sobre as incertezas do coração, entre a esperança de amar e a necessidade de seguir em frente.</p>
+                            <p class="release-date">Lançamento: 29 de janeiro de 2027.</p>
+                            <a class="spotify-button" href="https://open.spotify.com/artist/4qbUdmkHDXp2VPL1VOATG3" target="_blank" rel="noopener noreferrer">
+                                <span id="duvida-button">Acompanhar no Spotify</span>
+                            </a>
+                            <p class="presave-description" id="duvida-description">Acompanhe o perfil oficial para conhecer os próximos lançamentos.</p>
+                        </div>
+                    </article>
+
                 </div>
 
                 <div class="artist-link">
@@ -613,6 +652,21 @@
                     Entre em contato
                 </a>
 
+            </div>
+        </section>
+
+        <section id="ferramentas">
+            <div class="container">
+                <div class="section-label">Tecnologia musical</div>
+                <h2>Ferramentas para músicos</h2>
+                <article class="app-card">
+                    <img class="app-icon" src="afinador-certo.png" alt="Ícone do Afinador Certo" onerror="this.hidden=true">
+                    <div class="app-info">
+                        <h3>Afinador Certo</h3>
+                        <p>Afinador universal e metrônomo para violão, guitarra e outros instrumentos. Desenvolvido para auxiliar músicos iniciantes e profissionais, com funcionamento offline das ferramentas de afinação e metrônomo.</p>
+                        <a class="button" href="https://play.google.com/store/apps/details?id=br.com.hexagonaltecnologia.afinador_certo" target="_blank" rel="noopener noreferrer">Instalar pela Google Play</a>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -724,6 +778,12 @@
             "saudade",
             new Date(2027, 0, 15, 0, 0, 0)
         );
+        // Enquanto não houver link oficial da faixa, direcionar ao perfil.
+        if (new Date() >= new Date(2027, 0, 29, 0, 0, 0)) {
+            atualizarLancamento("duvida", new Date(2027, 0, 29, 0, 0, 0));
+            document.getElementById("duvida-button").textContent = "Ver perfil no Spotify";
+            document.getElementById("duvida-description").textContent = "Confira os lançamentos no perfil oficial.";
+        }
     </script>
 
 </body>
